@@ -99,11 +99,25 @@ def validate_training_provenance(training, evaluation):
         raise ValueError("Evaluation provenance does not match its manifest")
     if not isinstance(training, dict) or training.get("split") != "train":
         raise ValueError("Formal evaluation requires a checkpoint from a formal training run")
-    if training.get("manifest_sha256") != evaluation["manifest_sha256"]:
-        raise ValueError("Training and evaluation manifests differ")
-    expected_train = resolve_run(evaluation["manifest"], training.get("scenario_id"), "train", "online")
+    # Verify the original training provenance against its own immutable manifest.
+    original = normalize_manifest(training.get("manifest"))
+    expected_train = resolve_run(original, training.get("scenario_id"), "train", "online")
     if expected_train != training:
-        raise ValueError("Training provenance does not match the manifest")
+        raise ValueError("Training provenance does not match the original manifest")
+    if training["manifest_sha256"] != evaluation["manifest_sha256"]:
+        # Additional held-out schedules may be evaluated with an existing frozen
+        # model. Never relabel, delete, change, or add training/calibration rows,
+        # or change any earlier held-out scenario.
+        extended = normalize_manifest(evaluation["manifest"])
+        before = {row["id"]: row for row in original["scenarios"]}
+        after = {row["id"]: row for row in extended["scenarios"]}
+        if (evaluation["split"] != "held_out_test"
+                or original["schema_version"] != extended["schema_version"]
+                or not before.keys() <= after.keys()
+                or any(after[key] != row for key, row in before.items())
+                or any(after[key]["split"] != "held_out_test"
+                       for key in after.keys() - before.keys())):
+            raise ValueError("Training and evaluation manifests differ beyond held-out additions")
     if training["scenario_sha256"] == evaluation["scenario_sha256"]:
         raise ValueError("Training and evaluation schedules coincide")
 

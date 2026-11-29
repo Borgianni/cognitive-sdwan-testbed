@@ -63,6 +63,46 @@ class ExperimentProtocolTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "manifests differ"):
             validate_training_provenance(resolve_run(data, "train_a", "train", "online"), test)
 
+    def test_add_only_held_out_extension_preserves_training(self):
+        data = manifest()
+        train = resolve_run(data, "train_a", "train", "online")
+        extended = deepcopy(data)
+        extended["scenarios"].append({
+            "id": "test_b", "split": "held_out_test", "episodes": 20,
+            "ticks_per_episode": 20, "degrade_lte_ranges": [[2, 4]]})
+        for name in ("test_a", "test_b"):
+            validate_training_provenance(train, resolve_run(extended, name, "held_out_test", "frozen"))
+        with self.assertRaisesRegex(ValueError, "manifests differ"):
+            validate_training_provenance(train, resolve_run(extended, "cal_a", "calibration", "frozen"))
+
+    def test_extension_cannot_change_or_remove_any_original_scenario(self):
+        data = manifest()
+        train = resolve_run(data, "train_a", "train", "online")
+        for idx in range(3):
+            extended = deepcopy(data)
+            extended["scenarios"][idx]["degrade_lte_ranges"] = [[2, 3]]
+            with self.assertRaisesRegex(ValueError, "manifests differ"):
+                validate_training_provenance(train, resolve_run(extended, "test_a", "held_out_test", "frozen"))
+        extended = deepcopy(data)
+        extended["scenarios"][2]["id"] = "test_b"
+        with self.assertRaisesRegex(ValueError, "manifests differ"):
+            validate_training_provenance(train, resolve_run(extended, "test_b", "held_out_test", "frozen"))
+
+    def test_extension_cannot_add_development_scenarios_or_forge_training(self):
+        data = manifest()
+        train = resolve_run(data, "train_a", "train", "online")
+        for split in ("train", "calibration"):
+            extended = deepcopy(data)
+            extended["scenarios"].append({
+                "id": "new_dev", "split": split, "episodes": 20,
+                "ticks_per_episode": 20, "degrade_lte_ranges": [[2, 4]]})
+            with self.assertRaisesRegex(ValueError, "manifests differ"):
+                validate_training_provenance(train, resolve_run(extended, "test_a", "held_out_test", "frozen"))
+        forged = deepcopy(train)
+        forged["manifest"]["scenarios"][0]["degrade_lte_ranges"] = [[2, 4]]
+        with self.assertRaises(ValueError):
+            validate_training_provenance(forged, resolve_run(data, "test_a", "held_out_test", "frozen"))
+
     def test_invalid_and_incomplete_manifests(self):
         data = manifest()
         data["scenarios"].pop()

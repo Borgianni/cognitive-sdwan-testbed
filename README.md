@@ -1,385 +1,80 @@
-# SD-WAN RL Emulation Testbed
+# Cognitive SD-WAN Testbed
 
-A modular, open-source experimental framework for **reproducible evaluation of cognitive routing strategies** in Software-Defined Wide Area Networks (SD-WANs).
+**An open-source packet-level framework for reproducible benchmarking of cognitive SD-WAN tunnel selection.**
 
-The framework integrates:
+The framework provides a common experimental environment for comparing learning-based and heuristic routing policies under controlled topologies, workloads, and transport impairments. It integrates Mininet, Linux Traffic Control and NetEm, Ryu, and OpenFlow. The scientific objective is to evaluate and diagnose routing policies, rather than establish the universal superiority of a particular algorithm.
 
-* **Mininet** for packet-level network emulation
-* **Ryu SDN Controller** for telemetry collection and OpenFlow rule enforcement
-* **Reinforcement Learning agents** (DQN, Random, EWMA baseline)
+## What the framework provides
 
-It implements a continuous **Perception → Learning → Decision → Action** control loop, enabling rigorous benchmarking of AI-driven traffic engineering and tunnel selection under dynamic network conditions.
+- Configurable logical overlay paths, transport profiles, background traffic, and impairment schedules.
+- Binary and normalized continuous observations, with a shared configurable QoS/cost reward.
+- DQN, Expected SARSA, latency-based EWMA, multi-metric greedy utility, and seeded random selection.
+- Concurrent per-path measurements, independently routed primary traffic, forwarding acknowledgements and verification.
+- Separate calibration, training, and frozen evaluation, with checkpoint identity and observation-age tracking.
+- Run-level statistical analysis, trace audits, and versioned reference experiments.
 
----
+### Architecture
 
-## Features
-
-* Reproducible experiments through centralized configuration
-* Real-time closed-loop SD-WAN control
-* Modular agent architecture (DQN, Random, EWMA baseline)
-* Configurable link degradation profiles
-* Automatic logging of network and learning metrics
-* LTE + LEO satellite dual-tunnel scenario
-* Easily extensible to additional tunnels and routing strategies
-* Open-source and research-oriented design
-
----
-
-## Architecture
-
-```text
-+--------------------+
-| Reinforcement      |
-| Learning Agent     |
-+----------+---------+
-           |
-           v
-+----------+---------+
-| Ryu SDN Controller |
-| (Decision Layer)   |
-+----------+---------+
-           |
-           v
-+----------+---------+
-| Mininet Emulation  |
-| (Network Layer)    |
-+----------+---------+
-           |
-           v
-+--------------------+
-| Metrics Collection |
-| Delay, Loss, BW    |
-+--------------------+
+```mermaid
+flowchart LR
+    T["Measurement runner"] --> O["Observation encoder"]
+    O --> P["Routing policy"]
+    P --> C["Ryu / OpenFlow"]
+    C --> N["Mininet data plane"]
+    N --> T
+    T --> R["Reward and trace"]
+    R --> P
 ```
 
-The agent continuously observes network conditions, selects the most suitable tunnel, and updates forwarding policies through the SDN controller.
+The reward updates learning agents only during training; frozen evaluation disables learning and exploration. Telemetry and forwarding verification operate periodically rather than at production line rate.
 
----
+## Getting started
 
-## Repository Structure
-
-```text
-sdwan-rl-framework/
-├── sdwan_rl/
-│   ├── agents/
-│   │   ├── base.py
-│   │   └── dqn.py
-│   ├── topology.py
-│   ├── metrics.py
-│   ├── env.py
-│   ├── config.py
-│   ├── controller_api.py
-│   └── runners.py
-│
-├── ryu_apps/
-│   └── switch_controller.py
-│
-├── scripts/
-│   ├── run_mininet.py
-│   └── quick_demo.sh
-│
-├── requirements.txt
-└── README.md
-```
-
-### Main Components
-
-| Component              | Description                             |
-| ---------------------- | --------------------------------------- |
-| `topology.py`          | Mininet SD-WAN topology definition      |
-| `metrics.py`           | Delay, throughput and loss measurements |
-| `env.py`               | RL environment and reward calculation   |
-| `controller_api.py`    | REST communication with Ryu             |
-| `runners.py`           | Experiment orchestration                |
-| `switch_controller.py` | SDN controller application              |
-
----
-
-## Requirements
-
-### Operating System
-
-Linux is required because Mininet relies on Linux kernel network namespaces.
-
-Recommended:
-
-* Ubuntu 20.04 LTS
-* Ubuntu 22.04 LTS
-
-For macOS or Windows users, run the framework inside a Linux virtual machine (UTM, VirtualBox, VMware, etc.).
-
-### Software Dependencies
-
-* Python 3.8+
-* Mininet
-* Ryu
-* iperf
-* bwm-ng
-
-Install system dependencies on Ubuntu:
+Use an isolated Linux test machine or VM. The reference experiments used Ubuntu 24.04, Python 3.12, Mininet, Open vSwitch, and separate Python environments for learning and Ryu.
 
 ```bash
-sudo apt update
-sudo apt install -y mininet bwm-ng iperf python3-pip
+git clone https://github.com/Borgianni/cognitive-sdwan-testbed.git
+cd cognitive-sdwan-testbed/sdwan-rl-framework-main
 ```
 
----
+1. Follow the [environment setup](sdwan-rl-framework-main/docs/ubuntu24-environment.md).
+2. Run the [staged smoke tests](sdwan-rl-framework-main/docs/reference_smoke_v1/README.md).
+3. Use the [benchmark protocol and commands](sdwan-rl-framework-main/docs/benchmark-protocol.md) for controlled experiments.
+4. Consult the [reference configurations and results](sdwan-rl-framework-main/benchmarks/reference/README.md) to reproduce the experimental design.
 
-## Installation
+The runner requires privileged network operations. Keep the controller bound to loopback, use an exclusive test host, and never perform global Mininet/OVS cleanup on a shared or operational network.
 
-### 1. Clone the Repository
+## Reference experiments
 
-```bash
-git clone https://github.com/Delaram73/sdwan-rl-framework.git
-cd sdwan-rl-framework
-```
+| Campaign | Completed runs | Decisions | Scope |
+| --- | ---: | ---: | --- |
+| Main benchmark | 130 | 19,200 | Ten DQN training seeds; frozen evaluation against three baselines in three held-out scenarios |
+| Complementary benchmark | 60 | 20,700 | Binary observations, cost ablation, Expected SARSA |
+| Extended checks | 34 | 2,904 | Randomized schedules, observation lag, four paths, three sites, packet reordering |
+| Total | 224 | 42,804 | Excludes separate calibration and smoke experiments |
 
-### 2. Create a Virtual Environment
+These are the completed experiments in the reference study, not a claim that every possible configuration is validated. The corresponding source commits are preserved:
 
-```bash
-python3 -m venv venv
-source venv/bin/activate
-```
+- [Main and complementary experiments — ad858ad](https://github.com/Borgianni/cognitive-sdwan-testbed/tree/ad858adb41de236e9057e21e28eb58f037165538)
+- [Extended checks — 2ef040c](https://github.com/Borgianni/cognitive-sdwan-testbed/tree/2ef040ce7eaba5dc842e2e067b09aedb9d623ab4)
 
-### 3. Install Python Dependencies
+The current source on `main` retains the experimental implementation and presents the cleaned public documentation. See the [artifact index](sdwan-rl-framework-main/benchmarks/reference/README.md) for the original locked plans, configuration files, orchestration provenance, and a compact extract of the measured results. Full trace and checkpoint archives are maintained separately by the authors.
 
-```bash
-pip install -r requirements.txt
-pip install ryu
-```
+## Modeling scope
 
----
+The testbed studies SD-WAN overlay path selection over preconfigured logical paths. LTE-, LEO-, and terrestrial-like labels denote synthetic transport profiles, not physical radio or orbital models. The implementation does not reproduce commercial tunnel establishment, GRE/IPsec/VXLAN encapsulation, or vendor SLA engines. The larger-topology experiments demonstrate bounded configurability, not arbitrary-size scalability or cross-topology transfer of a trained policy.
 
-## Running Experiments
+## Project layout
 
-### Step 1 — Start the Ryu Controller
+| Location | Purpose |
+| --- | --- |
+| [sdwan_rl](sdwan-rl-framework-main/sdwan_rl/) | Policies, environment, telemetry, runtime, audits, statistics |
+| [ryu_apps](sdwan-rl-framework-main/ryu_apps/) | OpenFlow controllers |
+| [scripts](sdwan-rl-framework-main/scripts/) | Preflight and experiment entry points |
+| [tests](sdwan-rl-framework-main/tests/) | Unit and regression tests |
+| [docs](sdwan-rl-framework-main/docs/) | Setup and experimental workflow |
+| [benchmarks/reference](sdwan-rl-framework-main/benchmarks/reference/) | Versioned reference inputs and results |
 
-Open a dedicated terminal:
+## Citation and license
 
-```bash
-ryu-manager ryu_apps/switch_controller.py
-```
-
-### Step 2 — Run an Experiment
-
-From the project root:
-
-#### DQN Agent
-
-```bash
-sudo -E env PYTHONPATH=. ./venv/bin/python \
-scripts/run_mininet.py \
---agent-type dqn \
---episodes 60
-```
-
-#### Random Baseline
-
-```bash
-sudo -E env PYTHONPATH=. ./venv/bin/python \
-scripts/run_mininet.py \
---agent-type random \
---episodes 60
-```
-
-#### Launch Mininet CLI After Completion
-
-```bash
-sudo -E env PYTHONPATH=. ./venv/bin/python \
-scripts/run_mininet.py \
---agent-type random \
---episodes 10 \
---cli
-```
-
-> **Note:** Mininet requires root privileges. The `-E` flag preserves environment variables, while `PYTHONPATH` ensures correct module resolution.
-
----
-
-## Output Logs
-
-The framework automatically generates experiment logs.
-
-### Network Metrics
-
-```text
-network_metrics.log
-```
-
-Contains:
-
-* Delay
-* Throughput
-* Packet loss
-* Selected tunnel
-* Reward values
-* Cost metrics
-
-### Agent Decisions
-
-```text
-network_decision1.log
-```
-
-Contains:
-
-* Episode number
-* Tick number
-* Selected actions
-* Obtained rewards
-
----
-
-## Configuration
-
-All experiment parameters are centralized in:
-
-```text
-sdwan_rl/config.py
-```
-
-### TopologyConfig
-
-Configure:
-
-* Link bandwidth
-* Delay
-* Packet loss
-* Jitter
-* Queue sizes
-
-### RLConfig
-
-Configure:
-
-* Discount factor (γ)
-* Replay buffer size
-* Learning rate
-* Exploration schedule (ε-decay)
-* Reward weights
-
-### ExperimentConfig
-
-Configure:
-
-* Number of episodes
-* Ticks per episode
-* Link degradation intervals
-* Evaluation settings
-
-### ControllerConfig
-
-Configure:
-
-* REST API endpoints
-* Controller communication parameters
-
-No source-code modifications are required for most experiments.
-
----
-
-## Adding a New Agent
-
-The framework was designed to simplify experimentation with new routing policies.
-
-### 1. Create a New Agent
-
-Add a file inside:
-
-```text
-sdwan_rl/agents/
-```
-
-and inherit from:
-
-```python
-Agent
-```
-
-Example:
-
-```python
-class MyAgent(Agent):
-    def act(self, state):
-        pass
-```
-
-### 2. Implement Required Methods
-
-Typical methods include:
-
-```python
-act()
-remember()
-train_step()
-```
-
-depending on whether the agent learns online.
-
-### 3. Register the Agent
-
-In `runners.py`, add:
-
-```python
-if agent_type == "my_agent":
-    agent = MyAgent(...)
-```
-
-### 4. Run
-
-```bash
---agent-type my_agent
-```
-
-The provided `RandomAgent` can be used as a minimal reference implementation.
-
----
-
-## Reproducibility
-
-To ensure reproducibility:
-
-* Random seeds are fixed
-* Experimental parameters are centralized in `config.py`
-* Link degradation schedules are deterministic
-* Logs include all episodes, ticks, actions, rewards and metrics
-* The entire framework is version controlled
-
----
-
-## Research Applications
-
-This testbed can be used to evaluate:
-
-* Cognitive traffic engineering
-* SD-WAN path selection
-* Reinforcement learning for networking
-* Adaptive routing policies
-* Satellite-terrestrial integration
-* AI-assisted network orchestration
-
----
-
-## Citation
-
-If you use this framework in academic work, please cite: TBD 
-
-
----
-
-## License
-
-This project is released under the MIT License.
-
----
-
-## Acknowledgments
-
-This framework builds upon the following open-source projects:
-
-* Mininet
-* Ryu
-* TensorFlow
-* OpenAI Gym
-
-Their contributions made this research platform possible.
+Please cite this repository as a software artifact using [CITATION.cff](CITATION.cff) and identify the commit used for your experiments. The code is distributed under the [MIT License](LICENSE).

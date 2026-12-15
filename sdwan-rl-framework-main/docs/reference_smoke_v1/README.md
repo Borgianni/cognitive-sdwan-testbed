@@ -1,16 +1,14 @@
-# Smoke test v1 -- diagnostics only
+# Integration smoke tests
 
 First run the non-privileged inventory:
   python3 scripts/preflight.py --imports > preflight.json
-Send the report, including errors, before installing/changing versions.
+Review the report, including errors, before installing or changing dependencies.
 If Ryu and TensorFlow use separate Python environments, run the
-inventory with each interpreter. No credentials are requested; inspect
-and redact personal paths in errors if needed.
+inventory with each interpreter. Inspect and redact personal paths before sharing diagnostics.
 
 After reviewing inventory and unit tests, use an ISOLATED Linux host.
 Never use Mininet cleanup or root network mutation on a production
-network. The following are staged instructions, not a request to run
-all stages now. See ../ubuntu24-environment.md for installation and
+network. Execute the following stages in order, stopping on failure. See the [environment setup](../ubuntu24-environment.md) for installation and
 network-guard limitations. Run the network-guard unit tests and verify
 existing bridge/interface inventory before any root run. Start Ryu in
 its tested environment:
@@ -39,5 +37,4 @@ epsilon 0, no learning. Test Expected SARSA analogously using
 --agent-type expected_sarsa --checkpoint smoke_v1_output/sarsa.npz.
 Use fresh controller process per replicate/diagnostic if practical and
 capture its stderr/log. Stop at first unexpected error and preserve
-trace, controller logs and exact command. No final run until diagnostics
-pass and actual calibrated configuration/budget is locked.
+trace, controller logs and exact command. Run formal experiments only after diagnostics pass and the calibrated configuration and budget are locked.

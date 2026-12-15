@@ -216,3 +216,21 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local emulation environments and generated experiment artifacts
+.venv-*/
+runs/
+smoke_v1_output/
+benchmark_main_v1/
+benchmark_extra_v1/
+benchmark_final_checks_v1/
+benchmark_extra_v1.lock
+*.keras
+*.npz
+*.jsonl
+*.audit.ok
+benchmark_*_v1.tar.gz
+requirements-rl-validated.txt
+requirements-ryu-validated.txt
+ryu-python312.patch
+preflight.json

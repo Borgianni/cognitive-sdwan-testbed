@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite this repository and specify the experimental source commit."
+title: "Cognitive SD-WAN Testbed"
+type: software
+authors:
+  - family-names: Borgianni
+    given-names: Luca
+  - family-names: Ghadir
+    given-names: Setayesh
+  - family-names: Ghadir
+    given-names: Delaram
+  - family-names: Adami
+    given-names: Davide
+  - family-names: Giordano
+    given-names: Stefano
+repository-code: "https://github.com/Borgianni/cognitive-sdwan-testbed"
+license: MIT
+keywords:
+  - SD-WAN
+  - reinforcement learning
+  - traffic engineering
+  - network emulation
+  - reproducible benchmarking

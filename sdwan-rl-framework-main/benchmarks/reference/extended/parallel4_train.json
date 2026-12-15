@@ -1,0 +1,158 @@
+{
+  "schema": 1,
+  "id": "parallel4_train",
+  "split": "train",
+  "graph": {
+    "schema": 1,
+    "case": "parallel4",
+    "sites": [
+      1,
+      2
+    ],
+    "primary_pair": [
+      1,
+      2
+    ],
+    "edges": [
+      {
+        "id": "p1",
+        "a": 1,
+        "b": 2,
+        "profile": "lte_like",
+        "capacity_mbps": 250,
+        "delay_ms": 25,
+        "loss_pct": 2,
+        "jitter_ms": 5,
+        "max_queue": 750,
+        "cost_index": 7,
+        "a_port": 2,
+        "b_port": 2
+      },
+      {
+        "id": "p2",
+        "a": 1,
+        "b": 2,
+        "profile": "leo_like",
+        "capacity_mbps": 200,
+        "delay_ms": 60,
+        "loss_pct": 3,
+        "jitter_ms": 30,
+        "max_queue": 1000,
+        "cost_index": 20,
+        "a_port": 3,
+        "b_port": 3
+      },
+      {
+        "id": "p3",
+        "a": 1,
+        "b": 2,
+        "profile": "terrestrial_like",
+        "capacity_mbps": 180,
+        "delay_ms": 35,
+        "loss_pct": 1,
+        "jitter_ms": 5,
+        "max_queue": 750,
+        "cost_index": 10,
+        "a_port": 4,
+        "b_port": 4
+      },
+      {
+        "id": "p4",
+        "a": 1,
+        "b": 2,
+        "profile": "alternate_like",
+        "capacity_mbps": 150,
+        "delay_ms": 45,
+        "loss_pct": 2,
+        "jitter_ms": 8,
+        "max_queue": 750,
+        "cost_index": 12,
+        "a_port": 5,
+        "b_port": 5
+      }
+    ],
+    "paths": [
+      {
+        "id": "path1",
+        "edges": [
+          "p1"
+        ],
+        "cost_index": 7
+      },
+      {
+        "id": "path2",
+        "edges": [
+          "p2"
+        ],
+        "cost_index": 20
+      },
+      {
+        "id": "path3",
+        "edges": [
+          "p3"
+        ],
+        "cost_index": 10
+      },
+      {
+        "id": "path4",
+        "edges": [
+          "p4"
+        ],
+        "cost_index": 12
+      }
+    ]
+  },
+  "episodes": 12,
+  "ticks_per_episode": 10,
+  "traffic": [
+    {
+      "id": "load_p1",
+      "src": 1,
+      "dst": 2,
+      "edges": [
+        "p1"
+      ],
+      "port": 6100,
+      "rate_mbps": 8
+    },
+    {
+      "id": "load_p2",
+      "src": 1,
+      "dst": 2,
+      "edges": [
+        "p2"
+      ],
+      "port": 6101,
+      "rate_mbps": 8
+    },
+    {
+      "id": "load_p3",
+      "src": 1,
+      "dst": 2,
+      "edges": [
+        "p3"
+      ],
+      "port": 6102,
+      "rate_mbps": 8
+    },
+    {
+      "id": "load_p4",
+      "src": 1,
+      "dst": 2,
+      "edges": [
+        "p4"
+      ],
+      "port": 6103,
+      "rate_mbps": 8
+    }
+  ],
+  "events": [
+    {
+      "edge": "p1",
+      "start_episode": 2,
+      "end_episode": 6,
+      "delay_ms": 120,
+      "loss_pct": 15
+    }
+  ]
+}

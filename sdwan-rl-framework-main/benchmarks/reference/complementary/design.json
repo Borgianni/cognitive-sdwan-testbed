@@ -1,0 +1,424 @@
+{
+  "seeds": [
+    301,
+    309,
+    308,
+    303,
+    305
+  ],
+  "variants": {
+    "binary": {
+      "agent": "dqn",
+      "config": {
+        "gamma": 0.95,
+        "replay_size": 10000,
+        "batch_size": 32,
+        "eps_start": 1.0,
+        "eps_end": 0.01,
+        "eps_decay": 0.995,
+        "lr": 0.0001,
+        "w_a": 3.0,
+        "w_b": 2.0,
+        "w_c": 2.0,
+        "w_d": 0.2,
+        "threshold_delay_ms": 140.0,
+        "lte_capacity_mbps": 250.0,
+        "sat_capacity_mbps": 200.0,
+        "lte_loss_threshold_pct": 10.0,
+        "sat_loss_threshold_pct": 10.0,
+        "lte_delay_threshold_ms": 280.0,
+        "sat_delay_threshold_ms": 360.0,
+        "bandwidth_state_mode": "residual_threshold",
+        "lte_residual_threshold": 0.2,
+        "sat_residual_threshold": 0.2,
+        "state_representation": "binary",
+        "continuous_delay_scale_ms": 100.0,
+        "reward_mode": "normalized",
+        "reward_bandwidth_ref_mbps": 1.0,
+        "reward_loss_ref_fraction": 0.01,
+        "lte_cost_index": 7.0,
+        "sat_cost_index": 20.0,
+        "dqn_version": "target_batch_v1",
+        "dqn_replay_warmup": 32,
+        "dqn_target_update_steps": 100,
+        "dqn_gradient_clipnorm": 10.0,
+        "dqn_deterministic_ops": false
+      }
+    },
+    "no_cost": {
+      "agent": "dqn",
+      "config": {
+        "gamma": 0.95,
+        "replay_size": 10000,
+        "batch_size": 32,
+        "eps_start": 1.0,
+        "eps_end": 0.01,
+        "eps_decay": 0.995,
+        "lr": 0.0001,
+        "w_a": 3.0,
+        "w_b": 2.0,
+        "w_c": 2.0,
+        "w_d": 0.0,
+        "threshold_delay_ms": 140.0,
+        "lte_capacity_mbps": 250.0,
+        "sat_capacity_mbps": 200.0,
+        "lte_loss_threshold_pct": 10.0,
+        "sat_loss_threshold_pct": 10.0,
+        "lte_delay_threshold_ms": 280.0,
+        "sat_delay_threshold_ms": 360.0,
+        "bandwidth_state_mode": "residual_threshold",
+        "lte_residual_threshold": 0.2,
+        "sat_residual_threshold": 0.2,
+        "state_representation": "continuous",
+        "continuous_delay_scale_ms": 100.0,
+        "reward_mode": "normalized",
+        "reward_bandwidth_ref_mbps": 1.0,
+        "reward_loss_ref_fraction": 0.01,
+        "lte_cost_index": 7.0,
+        "sat_cost_index": 20.0,
+        "dqn_version": "target_batch_v1",
+        "dqn_replay_warmup": 32,
+        "dqn_target_update_steps": 100,
+        "dqn_gradient_clipnorm": 10.0,
+        "dqn_deterministic_ops": false
+      }
+    },
+    "sarsa": {
+      "agent": "expected_sarsa",
+      "config": {
+        "gamma": 0.95,
+        "replay_size": 10000,
+        "batch_size": 32,
+        "eps_start": 1.0,
+        "eps_end": 0.01,
+        "eps_decay": 0.995,
+        "lr": 0.0001,
+        "w_a": 3.0,
+        "w_b": 2.0,
+        "w_c": 2.0,
+        "w_d": 0.2,
+        "threshold_delay_ms": 140.0,
+        "lte_capacity_mbps": 250.0,
+        "sat_capacity_mbps": 200.0,
+        "lte_loss_threshold_pct": 10.0,
+        "sat_loss_threshold_pct": 10.0,
+        "lte_delay_threshold_ms": 280.0,
+        "sat_delay_threshold_ms": 360.0,
+        "bandwidth_state_mode": "residual_threshold",
+        "lte_residual_threshold": 0.2,
+        "sat_residual_threshold": 0.2,
+        "state_representation": "continuous",
+        "continuous_delay_scale_ms": 100.0,
+        "reward_mode": "normalized",
+        "reward_bandwidth_ref_mbps": 1.0,
+        "reward_loss_ref_fraction": 0.01,
+        "lte_cost_index": 7.0,
+        "sat_cost_index": 20.0,
+        "dqn_version": "target_batch_v1",
+        "dqn_replay_warmup": 32,
+        "dqn_target_update_steps": 100,
+        "dqn_gradient_clipnorm": 10.0,
+        "dqn_deterministic_ops": false
+      }
+    }
+  },
+  "training_order": [
+    [
+      "no_cost",
+      309
+    ],
+    [
+      "no_cost",
+      301
+    ],
+    [
+      "binary",
+      308
+    ],
+    [
+      "no_cost",
+      308
+    ],
+    [
+      "binary",
+      301
+    ],
+    [
+      "binary",
+      305
+    ],
+    [
+      "sarsa",
+      309
+    ],
+    [
+      "sarsa",
+      301
+    ],
+    [
+      "no_cost",
+      303
+    ],
+    [
+      "no_cost",
+      305
+    ],
+    [
+      "binary",
+      309
+    ],
+    [
+      "sarsa",
+      308
+    ],
+    [
+      "sarsa",
+      305
+    ],
+    [
+      "binary",
+      303
+    ],
+    [
+      "sarsa",
+      303
+    ]
+  ],
+  "evaluation_order": [
+    [
+      "no_cost",
+      305,
+      "test_leo"
+    ],
+    [
+      "no_cost",
+      308,
+      "test_leo"
+    ],
+    [
+      "no_cost",
+      309,
+      "test_overlap"
+    ],
+    [
+      "no_cost",
+      301,
+      "test_leo"
+    ],
+    [
+      "sarsa",
+      303,
+      "test_overlap"
+    ],
+    [
+      "no_cost",
+      301,
+      "test_lte"
+    ],
+    [
+      "binary",
+      308,
+      "test_leo"
+    ],
+    [
+      "no_cost",
+      308,
+      "test_lte"
+    ],
+    [
+      "binary",
+      301,
+      "test_overlap"
+    ],
+    [
+      "sarsa",
+      309,
+      "test_overlap"
+    ],
+    [
+      "sarsa",
+      309,
+      "test_lte"
+    ],
+    [
+      "binary",
+      309,
+      "test_lte"
+    ],
+    [
+      "binary",
+      303,
+      "test_overlap"
+    ],
+    [
+      "no_cost",
+      303,
+      "test_overlap"
+    ],
+    [
+      "no_cost",
+      308,
+      "test_overlap"
+    ],
+    [
+      "sarsa",
+      308,
+      "test_overlap"
+    ],
+    [
+      "no_cost",
+      305,
+      "test_overlap"
+    ],
+    [
+      "sarsa",
+      301,
+      "test_lte"
+    ],
+    [
+      "binary",
+      305,
+      "test_leo"
+    ],
+    [
+      "sarsa",
+      301,
+      "test_leo"
+    ],
+    [
+      "no_cost",
+      301,
+      "test_overlap"
+    ],
+    [
+      "binary",
+      305,
+      "test_lte"
+    ],
+    [
+      "sarsa",
+      308,
+      "test_lte"
+    ],
+    [
+      "no_cost",
+      309,
+      "test_lte"
+    ],
+    [
+      "no_cost",
+      303,
+      "test_lte"
+    ],
+    [
+      "binary",
+      309,
+      "test_overlap"
+    ],
+    [
+      "binary",
+      303,
+      "test_lte"
+    ],
+    [
+      "sarsa",
+      303,
+      "test_leo"
+    ],
+    [
+      "sarsa",
+      305,
+      "test_lte"
+    ],
+    [
+      "binary",
+      301,
+      "test_leo"
+    ],
+    [
+      "no_cost",
+      303,
+      "test_leo"
+    ],
+    [
+      "binary",
+      303,
+      "test_leo"
+    ],
+    [
+      "sarsa",
+      303,
+      "test_lte"
+    ],
+    [
+      "binary",
+      305,
+      "test_overlap"
+    ],
+    [
+      "sarsa",
+      308,
+      "test_leo"
+    ],
+    [
+      "binary",
+      309,
+      "test_leo"
+    ],
+    [
+      "no_cost",
+      309,
+      "test_leo"
+    ],
+    [
+      "sarsa",
+      309,
+      "test_leo"
+    ],
+    [
+      "binary",
+      308,
+      "test_lte"
+    ],
+    [
+      "sarsa",
+      301,
+      "test_overlap"
+    ],
+    [
+      "no_cost",
+      305,
+      "test_lte"
+    ],
+    [
+      "binary",
+      301,
+      "test_lte"
+    ],
+    [
+      "sarsa",
+      305,
+      "test_overlap"
+    ],
+    [
+      "binary",
+      308,
+      "test_overlap"
+    ],
+    [
+      "sarsa",
+      305,
+      "test_leo"
+    ]
+  ],
+  "reference_hashes": {
+    "manifest.json": "5505aa813df9541ccf01e0050ba7aa5c957373626be3e7d2d2050cdc13080add",
+    "rl.json": "bdf87e95ac1d7d6096728a71093cafa79c1ef4ad398407f05ed5490a622547df",
+    "telemetry.json": "6a52b39418e285eb56122e99b4b4ee2d9bdac590857c84d9d7495736a1026812",
+    "plan.json": "e89d7d4841c267981b5ff99b9b2d588b7d051f318fa03225e09181cd906fd196",
+    "orchestrator.py": "6c49e46de0c580d3f309805b0a2baa2eb5f7f859e11592f7be24590e2433167a"
+  },
+  "script_sha256": "6434a045293ac1e465ccfbce3495aa27aaa6d2468e9d270574a080e74ca2137e",
+  "sarsa_alpha": 0.01,
+  "scope": "exploratory; original scenarios and matched reference seeds"
+}

@@ -1,0 +1,248 @@
+{
+  "manifest_sha256": "2c9fd4585960acb5ab2023c2c57b69ced7bc503eb21b6c424eaf36f9c965cc43",
+  "scenarios": [
+    "cal_low",
+    "cal_lte_load",
+    "cal_leo_load"
+  ],
+  "seeds": [
+    101,
+    102,
+    103
+  ],
+  "actions": [
+    0,
+    1
+  ],
+  "order_seed": 8801,
+  "entries": [
+    {
+      "scenario_id": "cal_low",
+      "seed": 101,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 101,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 101,
+      "action": 1,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 101,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 102,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 102,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 102,
+      "action": 1,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 102,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 103,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 103,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 103,
+      "action": 1,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_low",
+      "seed": 103,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 101,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 101,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 101,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 101,
+      "action": 1,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 102,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 102,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 102,
+      "action": 1,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 102,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 103,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 103,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 103,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_lte_load",
+      "seed": 103,
+      "action": 1,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 101,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 101,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 101,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 101,
+      "action": 1,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 102,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 102,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 102,
+      "action": 1,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 102,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 103,
+      "action": 0,
+      "probes": false
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 103,
+      "action": 0,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 103,
+      "action": 1,
+      "probes": true
+    },
+    {
+      "scenario_id": "cal_leo_load",
+      "seed": 103,
+      "action": 1,
+      "probes": false
+    }
+  ],
+  "telemetry_config": {
+    "window_s": 2.0,
+    "grace_s": 1.5,
+    "probe_packets": 100,
+    "probe_payload_bytes": 128,
+    "primary_packets": 500,
+    "primary_payload_bytes": 512,
+    "observation_lag_ticks": 0,
+    "carry_observations_across_episodes": false
+  },
+  "equivalence_margins": null,
+  "status": "planned_not_executed"
+}

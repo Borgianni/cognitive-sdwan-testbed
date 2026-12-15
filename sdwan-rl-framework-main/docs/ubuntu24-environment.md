@@ -1,24 +1,19 @@
-# Ubuntu 24.04 environment: diagnostic validation record
+# Ubuntu 24.04 environment setup
 
-This is a project-specific environment recipe, not a certified benchmark or
-evidence of the final scientific results. The separated Python environments
+This is the environment recipe used for the reference study. A clean reinstall from this recipe has not been independently verified. The separated Python environments
 were built and tested on an Intel Core 5 120U (10 cores, 12 logical CPUs),
 15 GiB RAM, Ubuntu 24.04.2 LTS x86_64, Python 3.12.3, kernel 7.0.0-34-generic.
-On 2026-11-26, the operator reported Mininet 2.3.0, iperf2 2.1.9, OVS 3.3.0,
+The reference environment recorded Mininet 2.3.0, iperf2 2.1.9, OVS 3.3.0,
 and a standalone two-host HTB/NetEm/OpenFlow 1.3 smoke test (5/5 pings;
 approximately 101 ms steady-state RTT for four traversals of 25 ms links).
 The pre-existing OVS bridge was unchanged in the before/after snapshots.
 
-At framework revision d4add4a3498f0a6a636050a34887c8cf52441eb7, the operator
-reported TensorFlow CPU 2.20.0, Keras 3.15.1, NumPy 1.26.4, SciPy 1.12.0,
+Initial component checks recorded TensorFlow CPU 2.20.0, Keras 3.15.1, NumPy 1.26.4, SciPy 1.12.0,
 Gym 0.26.2, successful Mininet import, pip check, and all 179 tests passing.
 Ryu 4.34 at upstream commit d6cda4f427ff8de82b94c58aa826824a106014c2
 with the one-line Eventlet requirement patch below subsequently passed
-imports and CLI version checks. The actual framework controller responded
-to GET /ready with an empty datapath list before any switches connected.
-These are component-level results; no complete SD-WAN run is validated yet.
-The consolidated recipe below has not been independently rebuilt from
-scratch. Record actual installed versions and rerun checks.
+imports and CLI version checks. Controller readiness is checked through GET /ready before switches connect.
+The component checks preceded the completed end-to-end reference campaigns. See the [reference artifact](../benchmarks/reference/README.md) for the experimental source revisions and campaign scope. Record actual installed versions and rerun checks.
 
 ## System packages
 
@@ -58,8 +53,7 @@ dnspython 1.16.0 fails on Python 3.12 (collections.MutableMapping).
 Use explicit build tools and replace the Eventlet dependency in the
 source checkout, not in an installed package's metadata. The upstream
 WSGI implementation already handles the removal of ALREADY_HANDLED.
-The only source change used in the successful operator setup was the
-Eventlet pin; no controller behavior was patched.
+The compatibility setup changes dependency selection, not the controller forwarding behavior.
 
 ```sh
 python3 -m venv .venv-ryu
@@ -115,5 +109,4 @@ stop and review the exact residual objects; no global cleanup fallback.
 After component and regression checks, follow the staged
 [reference smoke procedure](reference_smoke_v1/README.md). Keep the
 controller on loopback and verify the pre/post network inventory.
-No scientific runs until the complete integration smoke and calibration
-have passed and the experiment plan is fixed.
+Before formal runs, complete the integration smoke and calibration, and lock the experiment plan.

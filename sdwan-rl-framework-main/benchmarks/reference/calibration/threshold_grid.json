@@ -1,0 +1,8 @@
+{
+  "lte_delay_threshold_ms": [175, 280, 350],
+  "sat_delay_threshold_ms": [240, 360, 480],
+  "lte_loss_threshold_pct": [5, 10, 20],
+  "sat_loss_threshold_pct": [5, 10, 20],
+  "lte_residual_threshold": [0.1, 0.2, 0.4],
+  "sat_residual_threshold": [0.1, 0.2, 0.4]
+}

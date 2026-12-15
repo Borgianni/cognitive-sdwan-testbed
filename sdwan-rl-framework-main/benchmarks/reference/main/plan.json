@@ -1,0 +1,1041 @@
+{
+  "schema": 1,
+  "manifest": {
+    "schema_version": 2,
+    "scenarios": [
+      {
+        "id": "cal_low",
+        "split": "calibration",
+        "episodes": 6,
+        "ticks_per_episode": 2,
+        "traffic_mbps": {
+          "lte": 3.0,
+          "satellite": 4.0
+        },
+        "events": [
+          {
+            "tunnel": "lte",
+            "start_episode": 2,
+            "end_episode": 2,
+            "delay_ms": 60.0,
+            "loss_pct": 5.0
+          },
+          {
+            "tunnel": "lte",
+            "start_episode": 5,
+            "end_episode": 5,
+            "delay_ms": 150.0,
+            "loss_pct": 20.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 3,
+            "end_episode": 3,
+            "delay_ms": 100.0,
+            "loss_pct": 8.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 5,
+            "end_episode": 5,
+            "delay_ms": 180.0,
+            "loss_pct": 20.0
+          }
+        ]
+      },
+      {
+        "id": "main_train",
+        "split": "train",
+        "episodes": 60,
+        "ticks_per_episode": 20,
+        "traffic_mbps": {
+          "lte": 60.0,
+          "satellite": 15.0
+        },
+        "events": [
+          {
+            "tunnel": "lte",
+            "start_episode": 8,
+            "end_episode": 15,
+            "delay_ms": 90.0,
+            "loss_pct": 8.0
+          },
+          {
+            "tunnel": "lte",
+            "start_episode": 30,
+            "end_episode": 38,
+            "delay_ms": 130.0,
+            "loss_pct": 16.0
+          },
+          {
+            "tunnel": "lte",
+            "start_episode": 46,
+            "end_episode": 53,
+            "delay_ms": 150.0,
+            "loss_pct": 20.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 19,
+            "end_episode": 26,
+            "delay_ms": 105.0,
+            "loss_pct": 9.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 34,
+            "end_episode": 41,
+            "delay_ms": 160.0,
+            "loss_pct": 16.0
+          }
+        ]
+      },
+      {
+        "id": "moderate_leo",
+        "split": "calibration",
+        "episodes": 6,
+        "ticks_per_episode": 2,
+        "traffic_mbps": {
+          "lte": 15.0,
+          "satellite": 60.0
+        },
+        "events": [
+          {
+            "tunnel": "lte",
+            "start_episode": 2,
+            "end_episode": 2,
+            "delay_ms": 60.0,
+            "loss_pct": 5.0
+          },
+          {
+            "tunnel": "lte",
+            "start_episode": 5,
+            "end_episode": 5,
+            "delay_ms": 150.0,
+            "loss_pct": 20.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 3,
+            "end_episode": 3,
+            "delay_ms": 100.0,
+            "loss_pct": 8.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 5,
+            "end_episode": 5,
+            "delay_ms": 180.0,
+            "loss_pct": 20.0
+          }
+        ]
+      },
+      {
+        "id": "moderate_lte",
+        "split": "calibration",
+        "episodes": 6,
+        "ticks_per_episode": 2,
+        "traffic_mbps": {
+          "lte": 60.0,
+          "satellite": 15.0
+        },
+        "events": [
+          {
+            "tunnel": "lte",
+            "start_episode": 2,
+            "end_episode": 2,
+            "delay_ms": 60.0,
+            "loss_pct": 5.0
+          },
+          {
+            "tunnel": "lte",
+            "start_episode": 5,
+            "end_episode": 5,
+            "delay_ms": 150.0,
+            "loss_pct": 20.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 3,
+            "end_episode": 3,
+            "delay_ms": 100.0,
+            "loss_pct": 8.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 5,
+            "end_episode": 5,
+            "delay_ms": 180.0,
+            "loss_pct": 20.0
+          }
+        ]
+      },
+      {
+        "id": "test_leo",
+        "split": "held_out_test",
+        "episodes": 10,
+        "ticks_per_episode": 6,
+        "traffic_mbps": {
+          "lte": 15.0,
+          "satellite": 60.0
+        },
+        "events": [
+          {
+            "tunnel": "satellite",
+            "start_episode": 4,
+            "end_episode": 6,
+            "delay_ms": 140.0,
+            "loss_pct": 12.0
+          }
+        ]
+      },
+      {
+        "id": "test_lte",
+        "split": "held_out_test",
+        "episodes": 10,
+        "ticks_per_episode": 6,
+        "traffic_mbps": {
+          "lte": 60.0,
+          "satellite": 15.0
+        },
+        "events": [
+          {
+            "tunnel": "lte",
+            "start_episode": 3,
+            "end_episode": 5,
+            "delay_ms": 150.0,
+            "loss_pct": 20.0
+          }
+        ]
+      },
+      {
+        "id": "test_overlap",
+        "split": "held_out_test",
+        "episodes": 10,
+        "ticks_per_episode": 6,
+        "traffic_mbps": {
+          "lte": 3.0,
+          "satellite": 4.0
+        },
+        "events": [
+          {
+            "tunnel": "lte",
+            "start_episode": 3,
+            "end_episode": 6,
+            "delay_ms": 110.0,
+            "loss_pct": 12.0
+          },
+          {
+            "tunnel": "satellite",
+            "start_episode": 4,
+            "end_episode": 6,
+            "delay_ms": 170.0,
+            "loss_pct": 18.0
+          }
+        ]
+      }
+    ]
+  },
+  "manifest_sha256": "6ccb99a528c3128063caae9d64dd1b7f9dc3b45781bb52f70d31dcda899e7b3e",
+  "training_scenario_id": "main_train",
+  "primary_scenario_id": "test_lte",
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305,
+    306,
+    307,
+    308,
+    309,
+    310
+  ],
+  "agents": [
+    "dqn",
+    "ewma",
+    "greedy_utility",
+    "random"
+  ],
+  "rl_config": {
+    "gamma": 0.95,
+    "replay_size": 10000,
+    "batch_size": 32,
+    "eps_start": 1.0,
+    "eps_end": 0.01,
+    "eps_decay": 0.995,
+    "lr": 0.0001,
+    "w_a": 3.0,
+    "w_b": 2.0,
+    "w_c": 2.0,
+    "w_d": 0.2,
+    "threshold_delay_ms": 140.0,
+    "lte_capacity_mbps": 250.0,
+    "sat_capacity_mbps": 200.0,
+    "lte_loss_threshold_pct": 10.0,
+    "sat_loss_threshold_pct": 10.0,
+    "lte_delay_threshold_ms": 280.0,
+    "sat_delay_threshold_ms": 360.0,
+    "bandwidth_state_mode": "residual_threshold",
+    "lte_residual_threshold": 0.2,
+    "sat_residual_threshold": 0.2,
+    "state_representation": "continuous",
+    "continuous_delay_scale_ms": 100.0,
+    "reward_mode": "normalized",
+    "reward_bandwidth_ref_mbps": 1.0,
+    "reward_loss_ref_fraction": 0.01,
+    "lte_cost_index": 7.0,
+    "sat_cost_index": 20.0,
+    "dqn_version": "target_batch_v1",
+    "dqn_replay_warmup": 32,
+    "dqn_target_update_steps": 100,
+    "dqn_gradient_clipnorm": 10.0,
+    "dqn_deterministic_ops": false
+  },
+  "telemetry_config": {
+    "window_s": 2.0,
+    "grace_s": 1.5,
+    "probe_packets": 100,
+    "probe_payload_bytes": 128,
+    "primary_packets": 500,
+    "primary_payload_bytes": 512,
+    "observation_lag_ticks": 0,
+    "carry_observations_across_episodes": false
+  },
+  "ewma_alpha": 0.3,
+  "windows": {
+    "test_leo": {
+      "full": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "impairment": [
+        4,
+        5,
+        6
+      ],
+      "last_impairment_episode": [
+        6
+      ],
+      "post_impairment": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "test_lte": {
+      "full": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "impairment": [
+        3,
+        4,
+        5
+      ],
+      "last_impairment_episode": [
+        5
+      ],
+      "post_impairment": [
+        6,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "test_overlap": {
+      "full": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "impairment": [
+        3,
+        4,
+        5,
+        6
+      ],
+      "last_impairment_episode": [
+        6
+      ],
+      "post_impairment": [
+        7,
+        8,
+        9,
+        10
+      ]
+    }
+  },
+  "primary_family": [
+    {
+      "scenario_id": "test_lte",
+      "window": "impairment",
+      "metric": "primary_loss_pct",
+      "candidate": "dqn",
+      "reference": "ewma"
+    },
+    {
+      "scenario_id": "test_lte",
+      "window": "impairment",
+      "metric": "primary_loss_pct",
+      "candidate": "dqn",
+      "reference": "greedy_utility"
+    },
+    {
+      "scenario_id": "test_lte",
+      "window": "impairment",
+      "metric": "primary_rtt_ms",
+      "candidate": "dqn",
+      "reference": "ewma"
+    },
+    {
+      "scenario_id": "test_lte",
+      "window": "impairment",
+      "metric": "primary_rtt_ms",
+      "candidate": "dqn",
+      "reference": "greedy_utility"
+    }
+  ],
+  "alpha": 0.05,
+  "order_seed": 350037,
+  "training_order": [
+    301,
+    309,
+    308,
+    303,
+    305,
+    307,
+    310,
+    306,
+    302,
+    304
+  ],
+  "evaluation_order": [
+    {
+      "seed": 308,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 306,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 310,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 307,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 305,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 308,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 309,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_leo",
+      "agent": "dqn"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_leo",
+      "agent": "random"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_leo",
+      "agent": "ewma"
+    },
+    {
+      "seed": 303,
+      "scenario_id": "test_leo",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 302,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_lte",
+      "agent": "random"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_lte",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_lte",
+      "agent": "dqn"
+    },
+    {
+      "seed": 304,
+      "scenario_id": "test_lte",
+      "agent": "ewma"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_overlap",
+      "agent": "dqn"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_overlap",
+      "agent": "random"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_overlap",
+      "agent": "greedy_utility"
+    },
+    {
+      "seed": 301,
+      "scenario_id": "test_overlap",
+      "agent": "ewma"
+    }
+  ],
+  "status": "predeclared_design_not_execution_evidence"
+}

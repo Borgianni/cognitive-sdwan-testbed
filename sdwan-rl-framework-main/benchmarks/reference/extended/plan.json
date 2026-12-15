@@ -1,0 +1,146 @@
+{
+  "revision": "2ef040ce7eaba5dc842e2e067b09aedb9d623ab4",
+  "script_sha256": "4a56d91506ee74a6c63582c48d8273ff42e5053617492b8861b3be73d1824e21",
+  "reference_hashes": {
+    "manifest.json": "5505aa813df9541ccf01e0050ba7aa5c957373626be3e7d2d2050cdc13080add",
+    "rl.json": "bdf87e95ac1d7d6096728a71093cafa79c1ef4ad398407f05ed5490a622547df",
+    "telemetry.json": "6a52b39418e285eb56122e99b4b4ee2d9bdac590857c84d9d7495736a1026812",
+    "plan.json": "e89d7d4841c267981b5ff99b9b2d588b7d051f318fa03225e09181cd906fd196",
+    "orchestrator.py": "6c49e46de0c580d3f309805b0a2baa2eb5f7f859e11592f7be24590e2433167a"
+  },
+  "extra_design_sha256": "ca1acee0df1f9d863a93ec4ddb6aade15709a5605efce8cb2376a6417df12c3d",
+  "checkpoints": {
+    "301": {
+      "model": "4206f1c6ee123609db5fc29440996bcb06f037b745c118ca5ad9aaec42192fd7",
+      "metadata": "ac8bce4b9728178efa89758574821fd96eb81e081eb7f57362626480290aa40c",
+      "training_trace": "535a5bf8ded8df69cf762fc6a7ecd462a77ec07432731f74616c74dc1df9f612"
+    },
+    "309": {
+      "model": "a1064de4b95622a11b77cac74a350b82b7673fe5d5580d360843b3e027045210",
+      "metadata": "8a9936e02568b93c374715aa24f05f7bea5cb6c1e95242a6f9f3b410574faee2",
+      "training_trace": "671d157be86dc9bc313dbdd9e5482f6632a24c2781516d947852689d7f372430"
+    },
+    "308": {
+      "model": "202edef742896c97319af73c91e2195f3fe7ec1b226061ddf223d924134e26e2",
+      "metadata": "c755ce1e49d2e24c0aef0a247d9e524ad202aca6d6b36d0adbb45fcd2a2bc76d",
+      "training_trace": "ac2389f2c24636efd365227efd51edffd2e7b107cf7325cd347d583140832add"
+    },
+    "303": {
+      "model": "7d1e6c776e8aa17951b0c00581e37e6d9084753102dfc89a067690073473a4d2",
+      "metadata": "ddf75200e236e13d4cef22bb076a50afce98695f1094485e5a1b93a926e97a8c",
+      "training_trace": "091d4cd112afa76991edb1853bcaf5a72eef4fea0dc9250da0886a283201bcd2"
+    },
+    "305": {
+      "model": "01b94fbb5d13561f1da9050c52241d4f36739ee420ea77d3ee37189ae204e743",
+      "metadata": "68002cee97ec5e8a4762da46d786fb266d5cbede48e71f0480f060bce74662e5",
+      "training_trace": "c99d28ed62d6de510ea71d9bbf6185fc9ca84abacc05b50f0b1fe42c0a252157"
+    }
+  },
+  "age_jobs": [
+    [
+      301,
+      2
+    ],
+    [
+      309,
+      2
+    ],
+    [
+      305,
+      0
+    ],
+    [
+      303,
+      0
+    ],
+    [
+      301,
+      0
+    ],
+    [
+      309,
+      0
+    ],
+    [
+      308,
+      0
+    ],
+    [
+      303,
+      2
+    ],
+    [
+      305,
+      2
+    ],
+    [
+      308,
+      2
+    ]
+  ],
+  "rr_jobs": [
+    [
+      308,
+      "pinned"
+    ],
+    [
+      308,
+      "rr"
+    ],
+    [
+      301,
+      "pinned"
+    ],
+    [
+      309,
+      "rr"
+    ],
+    [
+      309,
+      "pinned"
+    ],
+    [
+      301,
+      "rr"
+    ]
+  ],
+  "scale_jobs": [
+    [
+      "parallel4",
+      301
+    ],
+    [
+      "parallel4",
+      309
+    ],
+    [
+      "parallel4",
+      308
+    ],
+    [
+      "triangle3",
+      301
+    ],
+    [
+      "triangle3",
+      309
+    ],
+    [
+      "triangle3",
+      308
+    ]
+  ],
+  "scope": "exploratory follow-up; same original training checkpoints for randomized age study; short finite-size checks, not convergence",
+  "input_hashes": {
+    "manifest.json": "de4bcbee2a27492137f59c2034c8809febf5eeefe3e8c00a22e89edd33551c2d",
+    "rl_binary.json": "0f9c9828fc0061477989300d5a70cf91abccbad5a24de21539b73024b6e4efab",
+    "rl_scale.json": "bdf87e95ac1d7d6096728a71093cafa79c1ef4ad398407f05ed5490a622547df",
+    "parallel2_calibration.json": "1d2507a0feb2d0466d0e3edbc95c52f9beb081cd0e959194b6ede5190fb7a752",
+    "telemetry_lag0.json": "26718da32178ea559dc4869bf1277c7cf02ad2c038e8f5e3a2c1311c1aa3d4f5",
+    "telemetry_lag2.json": "7fe12f3d8c377d34d1041246d08c339f82bc2ae362144cd35dff3769bc3356dc",
+    "parallel4_train.json": "5f027ec2bda0ac46a966b8879d2bc76b140dfab74eee84549d46fef28ee97c44",
+    "parallel4_held_out_test.json": "505723819eb33f9f1334d7c767482eb5924c2899a7bab34b08291bdfc34f929d",
+    "triangle3_train.json": "7ac93ec7a9c8a55848054411b80c6a7dad7849f99caea2f1711e221bf0294a2e",
+    "triangle3_held_out_test.json": "e473a57181aba9c9b05cb940d94d2fd2f70a5d6fafe6d7dc592fde414aec7e7c"
+  }
+}

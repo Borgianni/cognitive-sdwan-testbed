@@ -1,0 +1,236 @@
+{
+  "schema_version": 2,
+  "scenarios": [
+    {
+      "id": "cal_low",
+      "split": "calibration",
+      "episodes": 6,
+      "ticks_per_episode": 2,
+      "traffic_mbps": {
+        "lte": 3.0,
+        "satellite": 4.0
+      },
+      "events": [
+        {
+          "tunnel": "lte",
+          "start_episode": 2,
+          "end_episode": 2,
+          "delay_ms": 60.0,
+          "loss_pct": 5.0
+        },
+        {
+          "tunnel": "lte",
+          "start_episode": 5,
+          "end_episode": 5,
+          "delay_ms": 150.0,
+          "loss_pct": 20.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 3,
+          "end_episode": 3,
+          "delay_ms": 100.0,
+          "loss_pct": 8.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 5,
+          "end_episode": 5,
+          "delay_ms": 180.0,
+          "loss_pct": 20.0
+        }
+      ]
+    },
+    {
+      "id": "main_train",
+      "split": "train",
+      "episodes": 60,
+      "ticks_per_episode": 20,
+      "traffic_mbps": {
+        "lte": 60.0,
+        "satellite": 15.0
+      },
+      "events": [
+        {
+          "tunnel": "lte",
+          "start_episode": 8,
+          "end_episode": 15,
+          "delay_ms": 90.0,
+          "loss_pct": 8.0
+        },
+        {
+          "tunnel": "lte",
+          "start_episode": 30,
+          "end_episode": 38,
+          "delay_ms": 130.0,
+          "loss_pct": 16.0
+        },
+        {
+          "tunnel": "lte",
+          "start_episode": 46,
+          "end_episode": 53,
+          "delay_ms": 150.0,
+          "loss_pct": 20.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 19,
+          "end_episode": 26,
+          "delay_ms": 105.0,
+          "loss_pct": 9.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 34,
+          "end_episode": 41,
+          "delay_ms": 160.0,
+          "loss_pct": 16.0
+        }
+      ]
+    },
+    {
+      "id": "moderate_leo",
+      "split": "calibration",
+      "episodes": 6,
+      "ticks_per_episode": 2,
+      "traffic_mbps": {
+        "lte": 15.0,
+        "satellite": 60.0
+      },
+      "events": [
+        {
+          "tunnel": "lte",
+          "start_episode": 2,
+          "end_episode": 2,
+          "delay_ms": 60.0,
+          "loss_pct": 5.0
+        },
+        {
+          "tunnel": "lte",
+          "start_episode": 5,
+          "end_episode": 5,
+          "delay_ms": 150.0,
+          "loss_pct": 20.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 3,
+          "end_episode": 3,
+          "delay_ms": 100.0,
+          "loss_pct": 8.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 5,
+          "end_episode": 5,
+          "delay_ms": 180.0,
+          "loss_pct": 20.0
+        }
+      ]
+    },
+    {
+      "id": "moderate_lte",
+      "split": "calibration",
+      "episodes": 6,
+      "ticks_per_episode": 2,
+      "traffic_mbps": {
+        "lte": 60.0,
+        "satellite": 15.0
+      },
+      "events": [
+        {
+          "tunnel": "lte",
+          "start_episode": 2,
+          "end_episode": 2,
+          "delay_ms": 60.0,
+          "loss_pct": 5.0
+        },
+        {
+          "tunnel": "lte",
+          "start_episode": 5,
+          "end_episode": 5,
+          "delay_ms": 150.0,
+          "loss_pct": 20.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 3,
+          "end_episode": 3,
+          "delay_ms": 100.0,
+          "loss_pct": 8.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 5,
+          "end_episode": 5,
+          "delay_ms": 180.0,
+          "loss_pct": 20.0
+        }
+      ]
+    },
+    {
+      "id": "test_leo",
+      "split": "held_out_test",
+      "episodes": 10,
+      "ticks_per_episode": 6,
+      "traffic_mbps": {
+        "lte": 15.0,
+        "satellite": 60.0
+      },
+      "events": [
+        {
+          "tunnel": "satellite",
+          "start_episode": 4,
+          "end_episode": 6,
+          "delay_ms": 140.0,
+          "loss_pct": 12.0
+        }
+      ]
+    },
+    {
+      "id": "test_lte",
+      "split": "held_out_test",
+      "episodes": 10,
+      "ticks_per_episode": 6,
+      "traffic_mbps": {
+        "lte": 60.0,
+        "satellite": 15.0
+      },
+      "events": [
+        {
+          "tunnel": "lte",
+          "start_episode": 3,
+          "end_episode": 5,
+          "delay_ms": 150.0,
+          "loss_pct": 20.0
+        }
+      ]
+    },
+    {
+      "id": "test_overlap",
+      "split": "held_out_test",
+      "episodes": 10,
+      "ticks_per_episode": 6,
+      "traffic_mbps": {
+        "lte": 3.0,
+        "satellite": 4.0
+      },
+      "events": [
+        {
+          "tunnel": "lte",
+          "start_episode": 3,
+          "end_episode": 6,
+          "delay_ms": 110.0,
+          "loss_pct": 12.0
+        },
+        {
+          "tunnel": "satellite",
+          "start_episode": 4,
+          "end_episode": 6,
+          "delay_ms": 170.0,
+          "loss_pct": 18.0
+        }
+      ]
+    }
+  ]
+}

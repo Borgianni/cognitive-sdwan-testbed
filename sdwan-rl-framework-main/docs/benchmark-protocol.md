@@ -1,10 +1,10 @@
 # Experimental workflow
 
-Use the [environment setup](ubuntu24-environment.md) and [smoke test](reference_smoke_v1/README.md) before running formal experiments. Commands below are CLI examples for an authorized, exclusive Linux testbed. They reproduce the experimental configuration, not necessarily the exact stochastic packet arrivals or learned weights of a previous run. Run each replicate with a fresh controller process and network; retain failed attempts and complete trace files separately.
+Use the [environment setup](ubuntu24-environment.md) and [smoke test](reference_smoke_v1/README.md) before running formal experiments. Commands below are CLI examples for an authorized, exclusive Linux testbed. They reproduce the experimental configuration; stochastic packet arrivals and learned weights can vary across executions. Run each replicate with a fresh controller process and network; retain failed attempts and complete trace files separately.
 
 ## 1. Reference inputs
 
-The [reference artifact](../benchmarks/reference/README.md) includes the original manifests and complete JSON configurations. All commands below run from the framework directory. Use distinct output directories and do not overwrite existing checkpoints, metadata, or traces.
+The [reference artifact](../benchmarks/reference/README.md) includes the reference manifests and complete JSON configurations. All commands below run from the framework directory. Use distinct output directories and do not overwrite existing checkpoints, metadata, or traces.
 
 ```bash
 REF="$PWD/benchmarks/reference"
@@ -12,7 +12,7 @@ mkdir -p runs
 .venv-rl/bin/python -m sdwan_rl.runners --help
 ```
 
-For the exact historical software versions, use a detached worktree at the appropriate [recorded commit](../benchmarks/reference/README.md#source-revisions) and copy the reference inputs from the current checkout into that worktree. The older source revisions do not contain the later public documentation.
+The [experiment source identifiers](../benchmarks/reference/README.md#source-revisions) identify the exact implementation for each campaign. For an exact-source reproduction, use the corresponding detached worktree with its reference inputs.
 
 ## 2. Dual-path evaluation
 
@@ -67,7 +67,7 @@ Use `ewma` or `random` instead of `greedy_utility` for the other comparators, wi
 
 ### Complementary learning agents
 
-Use the original manifest and telemetry files under `$REF/complementary/` and the appropriate complete RL configuration:
+Use the reference manifest and telemetry files under `$REF/complementary/` and the appropriate complete RL configuration:
 
 | Variant | Agent type | RL file | Checkpoint suffix |
 | --- | --- | --- | --- |
@@ -90,11 +90,11 @@ sudo env PYTHONPATH="$PWD" "$PWD/.venv-rl/bin/python" -m sdwan_rl.probe_impact r
 
 Repeat the exact cells and order in `calibration/run_order.tsv` with unique trace names. The off arm is fixed-route, not a learning evaluation. Compare with `sdwan_rl.probe_impact compare --plan ... --traces ...`; consult its help for analysis inputs. The threshold sweep is a snapshot diagnostic rather than a separate training campaign.
 
-For the observation-age experiment, reuse the calibrated-binary checkpoints with `extended/manifest.json`, `extended/rl_binary.json`, and the lag-0/lag-2 telemetry files. For seed 301 the scenario is `fresh_lte_s301`; use the corresponding seed-specific scenario for the other four checkpoints. Both arms carry observations across episode boundaries. Use a source revision containing the additive-manifest provenance validation (the extended reference commit). Retain the same checkpoint and seed across the paired lag arms.
+For the observation-age experiment, reuse the calibrated-binary checkpoints with `extended/manifest.json`, `extended/rl_binary.json`, and the lag-0/lag-2 telemetry files. For seed 301 the scenario is `fresh_lte_s301`; use the corresponding seed-specific scenario for the other four checkpoints. Both arms carry observations across episode boundaries. Use the extended experiment implementation identified in the reference artifact. Retain the same checkpoint and seed across the paired lag arms.
 
 ## 4. Configurable path catalogs and packet ordering
 
-The extended directory provides the original explicit graphs and scenarios for four parallel paths and a three-site graph with a shared transit segment. For example, start the scale controller in a separate terminal:
+The extended directory provides the explicit graphs and scenarios for four parallel paths and a three-site graph with a shared transit segment. For example, start the scale controller in a separate terminal:
 
 ```bash
 PYTHONPATH="$PWD" SDWAN_SCALE_SCENARIO="$PWD/benchmarks/reference/extended/parallel4_train.json" \
@@ -118,7 +118,7 @@ For the ordering diagnostic, use `extended/parallel2_calibration.json`, `--agent
 
 ## 5. Audit and statistical reporting
 
-The original main plan locks scenarios, seeds, agents, evaluation order, windows, and four primary contrasts. Preserve complete JSONL traces and checkpoint metadata. Run the offline report using the learning environment:
+The main plan locks scenarios, seeds, agents, evaluation order, windows, and four primary contrasts. Preserve complete JSONL traces and checkpoint metadata. Run the offline report using the learning environment:
 
 ```bash
 .venv-rl/bin/python -m sdwan_rl.statistical_report report \
@@ -132,4 +132,4 @@ This command expects a complete main evaluation matrix; an example run alone is 
 
 Compute physical QoS from the primary stream, not from the reward probes. Pool primary sent/received counts within a run and window; weight RTT by received echo counts within a run, and interpret RTT conditional on successful echoes. Give independent run values equal weight across seeds. Retain all seeds. The main primary paired contrasts use exact sign-flip tests and Holm correction; their interpretation depends on the paired-difference assumptions. Other comparisons are descriptive/exploratory. A nonsignificant probe-on/off comparison does not establish equivalence.
 
-The source of the historical batch orchestration is preserved for provenance. Those scripts enforce the original commit and host-specific bridge inventory; they are not portable launchers for arbitrary Linux machines. The general CLI procedures above do not require the historical bridge configuration.
+Batch orchestration scripts expect their specified implementation and host-specific bridge inventory. Use the general CLI procedures above on a different Linux test host.

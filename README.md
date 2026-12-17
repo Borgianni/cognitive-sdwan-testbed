@@ -53,12 +53,7 @@ The runner requires privileged network operations. Keep the controller bound to 
 | Extended checks | 34 | 2,904 | Randomized schedules, observation lag, four paths, three sites, packet reordering |
 | Total | 224 | 42,804 | Excludes separate calibration and smoke experiments |
 
-These are the completed experiments in the reference study, not a claim that every possible configuration is validated. The corresponding source commits are preserved:
-
-- [Main and complementary experiments — ad858ad](https://github.com/Borgianni/cognitive-sdwan-testbed/tree/ad858adb41de236e9057e21e28eb58f037165538)
-- [Extended checks — 2ef040c](https://github.com/Borgianni/cognitive-sdwan-testbed/tree/2ef040ce7eaba5dc842e2e067b09aedb9d623ab4)
-
-The current source on `main` retains the experimental implementation and presents the cleaned public documentation. See the [artifact index](sdwan-rl-framework-main/benchmarks/reference/README.md) for the original locked plans, configuration files, orchestration provenance, and a compact extract of the measured results. Full trace and checkpoint archives are maintained separately by the authors.
+The [reference artifact](sdwan-rl-framework-main/benchmarks/reference/README.md) contains the experimental configurations, seed schedules, analysis plans, run-level impairment-window QoS results, and paired observation-age results.
 
 ## Modeling scope
 

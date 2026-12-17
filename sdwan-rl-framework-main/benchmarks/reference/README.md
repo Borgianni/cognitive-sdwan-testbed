@@ -1,6 +1,6 @@
 # Reference benchmark artifact
 
-This directory contains the original experimental inputs and a compact result extract for the Cognitive SD-WAN Testbed. The locked inputs and original orchestration sources are preserved byte for byte from the completed campaigns. The current public documentation does not change those experimental records.
+This directory contains the reference experimental configurations, reproducibility metadata, and measured result extracts for the Cognitive SD-WAN Testbed.
 
 ## Source revisions
 
@@ -9,18 +9,18 @@ This directory contains the original experimental inputs and a compact result ex
 | Main and complementary campaigns | [ad858adb41de236e9057e21e28eb58f037165538](https://github.com/Borgianni/cognitive-sdwan-testbed/tree/ad858adb41de236e9057e21e28eb58f037165538) |
 | Extended campaign | [2ef040ce7eaba5dc842e2e067b09aedb9d623ab4](https://github.com/Borgianni/cognitive-sdwan-testbed/tree/2ef040ce7eaba5dc842e2e067b09aedb9d623ab4) |
 
-Use the [experimental workflow](../../docs/benchmark-protocol.md) to execute the configurations on a suitable test host. The original host-specific batch scripts are archival provenance, not portable launchers. Reproducing a design on another machine need not recreate identical kernel randomness or checkpoint hashes.
+Use the [experimental workflow](../../docs/benchmark-protocol.md) to run the reference configurations on an exclusive Linux test host.
 
-## Original inputs
+## Reference inputs
 
 | Directory | Contents |
 | --- | --- |
-| [main](main/) | Original scenario manifest, RL and telemetry configuration, locked statistical plan, SHA-256 lock, source revision and orchestrator |
-| [complementary](complementary/) | Original matched-seed design, three variant configurations, manifest, telemetry and batch script |
-| [extended](extended/) | Original randomized schedule manifest, lag configurations, finite topology graphs, ordering scenario, and locked plan with original checkpoint digests |
+| [main](main/) | scenario manifest, RL and telemetry configuration, locked statistical plan, SHA-256 lock, source revision and orchestrator |
+| [complementary](complementary/) | matched-seed design, three variant configurations, manifest, telemetry and batch script |
+| [extended](extended/) | randomized schedule manifest, lag configurations, finite topology graphs, ordering scenario, and locked plan with checkpoint digests |
 | [calibration](calibration/) | Fixed-route and load-diagnostic manifests, probe plan, run order, RTT candidates and threshold grid |
 
-The extended orchestration source is [scripts/final_revision_batch.py](../../scripts/final_revision_batch.py) at the recorded extended commit. It depends on the original campaign layout and audited checkpoint inputs. The design/status fields in the locked plans describe their pre-execution role; they are deliberately unchanged historical records.
+The [extended orchestration script](../../scripts/final_revision_batch.py) records the campaign workflow and expects its specified checkpoint inputs and host configuration. The general CLI instructions are in the experimental workflow.
 
 ## Completed campaign scope
 
@@ -29,7 +29,7 @@ The extended orchestration source is [scripts/final_revision_batch.py](../../scr
 - Extended: 10 observation-age runs, six ordering diagnostics and 18 finite-topology runs, 2,904 decisions.
 - Calibration: 36 fixed-route probe-on/off runs (432 windows), with separate load diagnostics and preliminary smoke runs.
 
-The three main campaigns contain 224 completed runs and 42,804 decisions; calibration and smoke runs are additional. These counts describe the archived study, not a new experiment or a guarantee for future executions.
+The three main campaigns contain 224 completed runs and 42,804 decisions; calibration and smoke runs are additional.
 
 ## Measured result extract
 
@@ -46,9 +46,9 @@ Reference main means (primary loss %, RTT ms):
 
 These results do not establish universal RL superiority. The controlled protocol enables observation of fixed path preferences, condition-dependent switching, and cost/QoS trade-offs.
 
-## Archive provenance and availability
+## Archive identifiers
 
-The following full archives are retained separately by the authors; they are not included in this Git checkout.
+Full experiment archives are retained separately and are not included in this repository.
 
 | Archive | SHA-256 |
 | --- | --- |
@@ -56,7 +56,7 @@ The following full archives are retained separately by the authors; they are not
 | benchmark_extra_v1.tar.gz | `0394585417560d1de47eb617581235a7fcc9551ca5ad14be631c87d093a5681c` |
 | benchmark_final_checks_v1.tar.gz | `72ff831d3378dc86496fb8c191266ac731cca13d4ad9a86c1929860c65bd063e` |
 
-A separate reproducibility companion contains additional analysis outputs, audit markers and checkpoint metadata. Full raw JSONL traces, model binaries, and execution logs are maintained in the original archives. The compact public result extract is not a substitute for those raw artifacts. Contact the repository maintainers for the complete data needed for an independent audit.
+The public data files are `impairment_qos.csv` and `observation_age.csv`. Additional analysis outputs, raw traces, and model checkpoints are retained separately.
 
 ## Interpretation
 
